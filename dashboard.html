@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>👑 Dashboard • Investment Game ✨</title>
+
+  <!-- ฟอนต์ไทยหัวกลมอ่านง่าย สไตล์น่ารัก (Prompt) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ================================================================
+       ชุดสีธีมพาสเทลชุดเดียวกับหน้าผู้เล่น (ปรับโทนสีแก้แค่กลุ่มนี้)
+       ================================================================ */
+    :root {
+      --text-main: #4a3556;
+      --text-muted: #846e93;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --border-soft: #f0dff3;
+
+      --accent-purple: #7c67e8;
+      --accent-pink: #e064a3;
+      --accent-grad: linear-gradient(135deg, #8b74f0 0%, #ea78b0 100%);
+      --accent-grad-hover: linear-gradient(135deg, #775ee6 0%, #dc639e 100%);
+
+      --mint-bg: #e3faef;
+      --mint-border: #86e3b8;
+      --mint-text: #158057;
+      --open-grad: linear-gradient(135deg, #34bf8f 0%, #3aaea8 100%);
+      --open-grad-hover: linear-gradient(135deg, #27a97c 0%, #2e9892 100%);
+
+      --rose-bg: #ffe4ea;
+      --rose-border: #fb7185;
+      --rose-text: #dc2626;
+      --lock-grad: linear-gradient(135deg, #fb7185 0%, #ef5a7e 100%);
+      --lock-grad-hover: linear-gradient(135deg, #f43f5e 0%, #e1426b 100%);
+
+      --lavender-bg: #f4f0ff;
+      --lavender-border: #ddd2ff;
+      --sky-bg: #edf6ff;
+      --sky-border: #c5e2ff;
+      --peach-bg: #fff5e8;
+      --peach-border: #ffdcb3;
+      --blush-bg: #fff0f6;
+      --blush-border: #ffcde0;
+
+      --shadow-soft: 0 12px 32px rgba(176, 134, 214, 0.16);
+      --shadow-btn: 0 6px 16px rgba(167, 118, 224, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Prompt', sans-serif;
+      color: var(--text-main);
+      line-height: 1.55;
+      padding: 24px 16px 64px;
+      background-color: #fdf4f8;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 205, 224, 0.55) 0%, transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(215, 200, 255, 0.55) 0%, transparent 42%),
+        radial-gradient(circle at 82% 85%, rgba(190, 245, 222, 0.50) 0%, transparent 42%),
+        radial-gradient(circle at 15% 88%, rgba(200, 232, 255, 0.50) 0%, transparent 40%),
+        radial-gradient(rgba(195, 165, 220, 0.22) 1.2px, transparent 1.2px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+      background-attachment: fixed;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 2px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 18px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* แถบหัวด้านบน */
+    .header-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-color: #f6d5e6;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .brand-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ffe0ec 0%, #e7dcff 100%);
+      border: 2.5px solid #fff;
+      box-shadow: 0 8px 18px rgba(215, 150, 210, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      flex-shrink: 0;
+      animation: floaty 3s ease-in-out infinite;
+    }
+
+    .brand-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0;
+      background: linear-gradient(135deg, #745ae0 0%, #df589d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    .status-pills {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mini-pill {
+      padding: 8px 14px;
+      border-radius: 16px;
+      text-align: center;
+      min-width: 112px;
+      border: 2px solid var(--sky-border);
+      background: var(--sky-bg);
+    }
+
+    .mini-pill.status-box {
+      background: var(--lavender-bg);
+      border-color: var(--lavender-border);
+      min-width: 132px;
+    }
+
+    .mini-pill .label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .mini-pill .value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .badge-loading {
+      background: #efe7f7;
+      color: #7c6690;
+      border: 1.5px solid #dfd2eb;
+    }
+
+    .badge-open {
+      background: var(--mint-bg);
+      color: var(--mint-text);
+      border: 1.5px solid var(--mint-border);
+    }
+
+    .badge-locked {
+      background: var(--rose-bg);
+      color: var(--rose-text);
+      border: 1.5px solid var(--rose-border);
+    }
+
+    /* กล่องข้อความแจ้งเตือน */
+    .alert {
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      margin-top: 12px;
+      font-weight: 500;
+    }
+
+    .alert-error {
+      background: var(--rose-bg);
+      color: var(--rose-text);
+      border: 1.5px solid #fda4af;
+    }
+
+    .alert-success {
+      background: var(--mint-bg);
+      color: var(--mint-text);
+      border: 1.5px solid var(--mint-border);
+    }
+
+    .alert-info {
+      background: var(--sky-bg);
+      color: #0369a1;
+      border: 1.5px solid var(--sky-border);
+    }
+
+    /* กริดแบ่ง 2 การ์ดควบคุมด้านบน */
+    .control-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .control-grid .card {
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+
+    .section-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0 0 16px;
+    }
+
+    /* ปุ่มควบคุมเปิด/ปิดระบบ */
+    .status-display-box {
+      border-radius: 18px;
+      padding: 18px 14px;
+      text-align: center;
+      margin-bottom: 14px;
+      border: 2px dashed #ddd2ff;
+      background: #faf6ff;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .status-display-box.is-open {
+      background: var(--mint-bg);
+      border: 2px solid var(--mint-border);
+    }
+
+    .status-display-box.is-locked {
+      background: var(--rose-bg);
+      border: 2px solid var(--rose-border);
+    }
+
+    .status-big-text {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 4px 0 0;
+    }
+
+    .status-display-box.is-open .status-big-text {
+      color: var(--mint-text);
+    }
+
+    .status-display-box.is-locked .status-big-text {
+      color: var(--rose-text);
+    }
+
+    .btn-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    .btn-open {
+      background: var(--open-grad);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(52, 191, 143, 0.28);
+    }
+
+    .btn-open:hover:not(:disabled) {
+      background: var(--open-grad-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-lock {
+      background: var(--lock-grad);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(244, 63, 94, 0.24);
+    }
+
+    .btn-lock:hover:not(:disabled) {
+      background: var(--lock-grad-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-active-ring {
+      box-shadow: 0 0 0 3px #fff, 0 0 0 6px rgba(124, 103, 232, 0.45);
+    }
+
+    .btn-primary {
+      background: var(--accent-grad);
+      color: #fff;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-grad-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--accent-purple);
+      border: 2px solid var(--lavender-border);
+      margin-top: 10px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--lavender-bg);
+    }
+
+    /* โซนสุ่มเลขนำโชค */
+    .lucky-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .lucky-circle {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff5e8 0%, #fce7f3 50%, #ede9fe 100%);
+      border: 4px solid #fff;
+      box-shadow: 0 0 0 3px #e5d4fa, 0 12px 24px rgba(186, 134, 224, 0.26);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: scale(1.04) rotate(-3deg); }
+      50% { transform: scale(1.08) rotate(3deg); }
+    }
+
+    .lucky-circle.spinning {
+      animation: wobble 0.16s infinite ease-in-out;
+      box-shadow: 0 0 0 4px #f4a4c8, 0 12px 28px rgba(234, 120, 176, 0.36);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); }
+      60% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    .lucky-circle.pop {
+      animation: popIn 0.4s ease;
+    }
+
+    .lucky-number-text {
+      font-size: 3.1rem;
+      font-weight: 700;
+      line-height: 1;
+      background: linear-gradient(135deg, #745ae0 0%, #df589d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lucky-caption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* โซนตาราง Top 10 Leaderboard */
+    .lb-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .lb-refresh-btn {
+      width: auto;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+    }
+
+    .lb-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 2px solid #f2e2f6;
+      background: #fffdff;
+    }
+
+    table.lb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+
+    .lb-table thead th {
+      background: linear-gradient(135deg, #f4f0ff 0%, #fff0f6 100%);
+      color: #5b4397;
+      font-weight: 700;
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 2px solid #ebd9f4;
+    }
+
+    .lb-table thead th.col-rank {
+      width: 100px;
+      text-align: center;
+    }
+
+    .lb-table thead th.col-balance {
+      text-align: right;
+    }
+
+    .lb-table tbody td {
+      padding: 12px 16px;
+      border-bottom: 1.5px dashed #f2e4f6;
+      vertical-align: middle;
+    }
+
+    .lb-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .lb-table tbody td.col-rank {
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .lb-table tbody td.col-id {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .lb-table tbody td.col-balance {
+      text-align: right;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #158057;
+    }
+
+    /* ไฮไลต์สีพาสเทล 3 อันดับแรก */
+    .lb-table tbody tr.rank-1 {
+      background: linear-gradient(90deg, #fff8d6 0%, #fffdf0 100%);
+    }
+
+    .lb-table tbody tr.rank-2 {
+      background: linear-gradient(90deg, #f1f5f9 0%, #f8fafc 100%);
+    }
+
+    .lb-table tbody tr.rank-3 {
+      background: linear-gradient(90deg, #ffedd5 0%, #fff7ed 100%);
+    }
+
+    .id-chip {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: var(--lavender-bg);
+      color: #5b4397;
+      border: 1.5px solid var(--lavender-border);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .empty-row td {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 28px 16px !important;
+      font-size: 0.92rem;
+    }
+
+    .cute-footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 20px;
+    }
+
+    /* รองรับจอมือถือ */
+    @media (max-width: 720px) {
+      .control-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .status-pills {
+        width: 100%;
+      }
+
+      .mini-pill {
+        flex: 1;
+      }
+
+      .lb-refresh-btn {
+        width: 100%;
+      }
+
+      .card {
+        padding: 18px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ==================== แถบหัวด้านบน: ชื่อ + รอบปัจจุบัน + สถานะเกม ==================== -->
+    <header class="card header-card">
+      <div class="brand-group">
+        <div class="brand-icon">👑</div>
+        <div>
+          <h1 class="brand-title">Investment Game Dashboard</h1>
+          <p class="brand-sub">🎛️ แผงควบคุมผู้คุมเกม • เปิด/ปิดรอบ • สุ่มเลขนำโชค • Top 10 ✨</p>
+        </div>
+      </div>
+
+      <div class="status-pills">
+        <div class="mini-pill">
+          <div class="label">🎯 รอบปัจจุบัน</div>
+          <div class="value" id="dash-round">-</div>
+        </div>
+        <div class="mini-pill status-box">
+          <div class="label">📡 สถานะเกม</div>
+          <div class="value">
+            <span id="dash-status-badge" class="badge badge-loading">⏳ กำลังโหลด...</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div id="global-alert" class="alert alert-error hidden" style="margin-top: 0; margin-bottom: 16px;"></div>
+
+    <!-- ==================== 2 การ์ดควบคุมหลัก: เปิด/ปิด + สุ่มเลขนำโชค ==================== -->
+    <div class="control-grid">
+
+      <!-- การ์ดที่ 1: ควบคุมเปิด/ปิดระบบ -->
+      <section class="card">
+        <div>
+          <h2 class="section-title">🕹️ 1. ควบคุมเปิด / ปิด ระบบเกม</h2>
+          <p class="section-desc">กดสลับเพื่อแก้ไขค่าในช่อง <strong>Settings!E2</strong> ทันที</p>
+
+          <div class="status-display-box" id="status-display-box">
+            <div style="font-size: 0.82rem; color: var(--text-muted); font-weight: 500;">สถานะหน้าเว็บผู้เล่นตอนนี้</div>
+            <div class="status-big-text" id="status-big-text">⏳ กำลังเช็ก...</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="btn-pair">
+            <button id="btn-open" class="btn btn-open" type="button">🟢 เปิดระบบ (Open)</button>
+            <button id="btn-locked" class="btn btn-lock" type="button">🔒 ปิดระบบ (Locked)</button>
+          </div>
+          <button id="btn-refresh-status" class="btn btn-secondary" type="button">🔄 รีเฟรชสถานะจากชีต</button>
+          <div id="status-feedback" class="alert hidden"></div>
+        </div>
+      </section>
+
+      <!-- การ์ดที่ 2: สุ่มเลขนำโชค 1-10 -->
+      <section class="card">
+        <div>
+          <h2 class="section-title">🎲 2. สุ่มเลขนำโชค (1–10)</h2>
+          <p class="section-desc">สุ่มเลขใหม่แล้วบันทึกลงช่อง <strong>Settings!F4</strong> อัตโนมัติ</p>
+
+          <div class="lucky-stage">
+            <div class="lucky-circle" id="lucky-circle">
+              <span class="lucky-number-text" id="lucky-display">-</span>
+            </div>
+            <div class="lucky-caption">🍀 เลขนำโชคประจำรอบปัจจุบัน</div>
+          </div>
+        </div>
+
+        <div>
+          <button id="btn-draw-lucky" class="btn btn-primary" type="button">🎲 สุ่มเลขนำโชค (1–10)</button>
+          <div id="lucky-feedback" class="alert hidden"></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ==================== การ์ดที่ 3: ตารางคะแนน Top 10 Leaderboard ==================== -->
+    <section class="card">
+      <div class="lb-header">
+        <div>
+          <h2 class="section-title">🏆 3. ตารางคะแนน Top 10 Leaderboard</h2>
+          <p class="section-desc" style="margin-bottom: 0;">ดึงข้อมูลสดจากแท็บ <strong>LeaderBoard (A2:C11)</strong> เรียงจากเงินมากไปน้อย</p>
+        </div>
+        <button id="btn-refresh-lb" class="btn btn-primary lb-refresh-btn" type="button">
+          🔄 ดึงคะแนนล่าสุด (Refresh Scores)
+        </button>
+      </div>
+
+      <div class="lb-meta" id="lb-updated">⏳ กำลังรอโหลดข้อมูลคะแนน...</div>
+      <div id="lb-feedback" class="alert hidden" style="margin-top: 0; margin-bottom: 12px;"></div>
+
+      <div class="table-wrap">
+        <table class="lb-table">
+          <thead>
+            <tr>
+              <th class="col-rank">อันดับ</th>
+              <th>รหัสผู้เล่น (ID)</th>
+              <th class="col-balance">ยอดเงินรวมสุทธิ (NAV)</th>
+            </tr>
+          </thead>
+          <tbody id="lb-tbody">
+            <tr class="empty-row">
+              <td colspan="3">⏳ กำลังดึงข้อมูลคะแนน 10 อันดับแรก...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="cute-footer">
+      Made with 💖 for Investment Game • ขอให้คุมเกมสนุกๆ และได้คะแนนเต็มทุกจุดเลยนะ 🏆✨
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // ลิงก์ Google Apps Script ของคุณ (ถ้าวันหน้า Deploy เป็นลิงก์ใหม่ ให้แก้แค่บรรทัดนี้)
+    // =========================================================================
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzX6q2d3XRa6Q2WP3BcmkoHNPXof-9CK2dn7Xvx9b_P_PKuj82oXHx74YioPu-nsXSlQQ/exec';
+
+    const state = {
+      isOpen: false,
+      status: 'Locked',
+      round: '-',
+      luckyNumber: '',
+      isUpdatingStatus: false,
+      isDrawing: false
+    };
+
+    const dom = {
+      dashRound: document.getElementById('dash-round'),
+      dashStatusBadge: document.getElementById('dash-status-badge'),
+      globalAlert: document.getElementById('global-alert'),
+
+      statusDisplayBox: document.getElementById('status-display-box'),
+      statusBigText: document.getElementById('status-big-text'),
+      btnOpen: document.getElementById('btn-open'),
+      btnLocked: document.getElementById('btn-locked'),
+      btnRefreshStatus: document.getElementById('btn-refresh-status'),
+      statusFeedback: document.getElementById('status-feedback'),
+
+      luckyCircle: document.getElementById('lucky-circle'),
+      luckyDisplay: document.getElementById('lucky-display'),
+      btnDrawLucky: document.getElementById('btn-draw-lucky'),
+      luckyFeedback: document.getElementById('lucky-feedback'),
+
+      btnRefreshLb: document.getElementById('btn-refresh-lb'),
+      lbUpdated: document.getElementById('lb-updated'),
+      lbFeedback: document.getElementById('lb-feedback'),
+      lbTbody: document.getElementById('lb-tbody')
+    };
+
+    // จัดรูปแบบเงินให้มีลูกน้ำและทศนิยม 2 ตำแหน่ง (เช่น 100,000.00 บาท)
+    function formatMoney2(num) {
+      const value = Number(num);
+      if (!Number.isFinite(value)) return '0.00 บาท';
+      return value.toLocaleString('th-TH', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }) + ' บาท';
+    }
+
+    function formatThaiTime(isoStr) {
+      const d = isoStr ? new Date(isoStr) : new Date();
+      if (Number.isNaN(d.getTime())) return '';
+      return d.toLocaleTimeString('th-TH', { hour12: false });
+    }
+
+    function showFeedback(el, type, msg) {
+      el.className = 'alert alert-' + type;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function hideFeedback(el) {
+      el.textContent = '';
+      el.classList.add('hidden');
+    }
+
+    // อัปเดตหน้าตาป้ายสถานะ Open / Locked ทุกจุดบนหน้า Dashboard
+    function applyStatusUI(statusText, isOpen) {
+      state.status = statusText || (isOpen ? 'Open' : 'Locked');
+      state.isOpen = Boolean(isOpen);
+
+      if (state.isOpen) {
+        dom.dashStatusBadge.textContent = '🟢 Open';
+        dom.dashStatusBadge.className = 'badge badge-open';
+        dom.statusDisplayBox.className = 'status-display-box is-open';
+        dom.statusBigText.textContent = '🟢 เปิดรับแผน (Open)';
+        dom.btnOpen.classList.add('btn-active-ring');
+        dom.btnLocked.classList.remove('btn-active-ring');
+      } else {
+        dom.dashStatusBadge.textContent = '🔒 Locked';
+        dom.dashStatusBadge.className = 'badge badge-locked';
+        dom.statusDisplayBox.className = 'status-display-box is-locked';
+        dom.statusBigText.textContent = '🔒 ปิดรับแผน (Locked)';
+        dom.btnLocked.classList.add('btn-active-ring');
+        dom.btnOpen.classList.remove('btn-active-ring');
+      }
+    }
+
+    // แสดงเลขนำโชค (ถ้าช่อง F4 ว่างอยู่ ให้แสดงขีด -)
+    function applyLuckyUI(val) {
+      const isEmpty = val === '' || val === null || val === undefined || Number.isNaN(Number(val));
+      state.luckyNumber = isEmpty ? '' : Number(val);
+      dom.luckyDisplay.textContent = isEmpty ? '-' : String(state.luckyNumber);
+    }
+
+    // วาดตาราง Top 10 Leaderboard (ใช้ createElement เพื่อความปลอดภัย)
+    function renderLeaderboard(rows, updatedAt) {
+      dom.lbTbody.innerHTML = '';
+
+      if (!Array.isArray(rows) || rows.length === 0) {
+        const tr = document.createElement('tr');
+        tr.className = 'empty-row';
+        const td = document.createElement('td');
+        td.colSpan = 3;
+        td.textContent = 'ยังไม่มีข้อมูลผู้เล่นในแท็บ LeaderBoard (A2:C11)';
+        tr.appendChild(td);
+        dom.lbTbody.appendChild(tr);
+      } else {
+        rows.slice(0, 10).forEach((item, idx) => {
+          const rankNum = Number(item.rank) || (idx + 1);
+          const tr = document.createElement('tr');
+          if (rankNum === 1) tr.className = 'rank-1';
+          else if (rankNum === 2) tr.className = 'rank-2';
+          else if (rankNum === 3) tr.className = 'rank-3';
+
+          const tdRank = document.createElement('td');
+          tdRank.className = 'col-rank';
+          if (rankNum === 1) tdRank.textContent = '🥇';
+          else if (rankNum === 2) tdRank.textContent = '🥈';
+          else if (rankNum === 3) tdRank.textContent = '🥉';
+          else tdRank.textContent = '#' + rankNum;
+
+          const tdId = document.createElement('td');
+          tdId.className = 'col-id';
+          const chip = document.createElement('span');
+          chip.className = 'id-chip';
+          chip.textContent = 'ID ' + String(item.playerId ?? '-');
+          tdId.appendChild(chip);
+
+          const tdBal = document.createElement('td');
+          tdBal.className = 'col-balance';
+          tdBal.textContent = formatMoney2(item.balance);
+
+          tr.appendChild(tdRank);
+          tr.appendChild(tdId);
+          tr.appendChild(tdBal);
+          dom.lbTbody.appendChild(tr);
+        });
+      }
+
+      const timeStr = formatThaiTime(updatedAt);
+      dom.lbUpdated.textContent = timeStr
+        ? `🕒 อัปเดตล่าสุดเวลา ${timeStr} น. (กดปุ่ม Refresh Scores เพื่อดึงใหม่ได้ตลอด)`
+        : '🕒 โหลดข้อมูลเรียบร้อยแล้ว';
+    }
+
+    // -------------------------------------------------------------------------
+    // 1. โหลดสถานะรวมทั้งหมดตอนเปิดหน้า Dashboard
+    // -------------------------------------------------------------------------
+    async function loadDashboardState() {
+      hideFeedback(dom.globalAlert);
+      dom.btnRefreshStatus.disabled = true;
+      dom.btnRefreshStatus.textContent = '⏳ กำลังโหลด...';
+
+      try {
+        const response = await fetch(`${API_URL}?action=getDashboardState&t=${Date.now()}`);
+        const data = await response.json();
+
+        if (!data.ok) {
+          showFeedback(
+            dom.globalAlert,
+            'error',
+            '⚠️ ' + (data.message || 'ดึงข้อมูลไม่สำเร็จ กรุณาเช็กว่าวาง Code.gs ฉบับรวมแล้วและกด Deploy New version แล้วนะครับ')
+          );
+          return;
+        }
+
+        const hasRound = data.round !== undefined && data.round !== null && data.round !== '';
+        dom.dashRound.textContent = hasRound ? data.round : '-';
+        applyStatusUI(data.status, data.isOpen);
+        applyLuckyUI(data.luckyNumber);
+        renderLeaderboard(data.leaderboard, data.updatedAt);
+      } catch (err) {
+        showFeedback(
+          dom.globalAlert,
+          'error',
+          '😵 เชื่อมต่อ Google Sheets ไม่ได้ กรุณาเช็กสิทธิ์ Deploy ว่าเป็น "ทุกคน (Anyone)" และลิงก์ /exec ถูกต้องครับ'
+        );
+        dom.dashStatusBadge.textContent = '😢 เชื่อมต่อไม่ได้';
+        dom.dashStatusBadge.className = 'badge badge-locked';
+        dom.statusBigText.textContent = 'เชื่อมต่อไม่ได้';
+      } finally {
+        dom.btnRefreshStatus.disabled = false;
+        dom.btnRefreshStatus.textContent = '🔄 รีเฟรชสถานะจากชีต';
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. ปุ่มควบคุมเปิด/ปิดระบบ (Action: toggleStatus -> Settings!E2)
+    // -------------------------------------------------------------------------
+    async function handleToggleStatus(targetStatus) {
+      if (state.isUpdatingStatus) return;
+      state.isUpdatingStatus = true;
+      hideFeedback(dom.statusFeedback);
+      hideFeedback(dom.globalAlert);
+
+      dom.btnOpen.disabled = true;
+      dom.btnLocked.disabled = true;
+      showFeedback(dom.statusFeedback, 'info', `⏳ กำลังเปลี่ยนสถานะเป็น ${targetStatus}...`);
+
+      try {
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'toggleStatus',
+            status: targetStatus
+          })
+        });
+        const data = await response.json();
+
+        if (!data.ok) {
+          showFeedback(dom.statusFeedback, 'error', '⚠️ ' + (data.message || 'เปลี่ยนสถานะไม่สำเร็จครับ'));
+          return;
+        }
+
+        applyStatusUI(data.status, data.isOpen);
+        showFeedback(
+          dom.statusFeedback,
+          'success',
+          data.isOpen ? '🟢 เปิดรับแผนการลงทุนเรียบร้อยแล้ว!' : '🔒 ปิดรับแผนการลงทุนเรียบร้อยแล้ว!'
+        );
+      } catch (err) {
+        showFeedback(dom.statusFeedback, 'error', '😵 เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองกดอีกครั้งครับ');
+      } finally {
+        state.isUpdatingStatus = false;
+        dom.btnOpen.disabled = false;
+        dom.btnLocked.disabled = false;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. ปุ่มสุ่มเลขนำโชค 1-10 (Action: drawLuckyNumber -> Settings!F4)
+    // -------------------------------------------------------------------------
+    async function handleDrawLucky() {
+      if (state.isDrawing) return;
+      state.isDrawing = true;
+      hideFeedback(dom.luckyFeedback);
+      hideFeedback(dom.globalAlert);
+
+      const previousLucky = state.luckyNumber;
+      dom.btnDrawLucky.disabled = true;
+      dom.btnDrawLucky.textContent = '🎰 กำลังสุ่มเลข...';
+      dom.luckyCircle.classList.remove('pop');
+      dom.luckyCircle.classList.add('spinning');
+
+      // แอนิเมชันหมุนลุ้นเลขสั้นๆ ระหว่างรอคำตอบจริงจาก Google Sheets
+      const spinTimer = setInterval(() => {
+        dom.luckyDisplay.textContent = String(Math.floor(Math.random() * 10) + 1);
+      }, 65);
+
+      const startTime = Date.now();
+      const minSpinMs = 1100;
+
+      try {
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'drawLuckyNumber' })
+        });
+        const data = await response.json();
+
+        const elapsed = Date.now() - startTime;
+        if (elapsed < minSpinMs) {
+          await new Promise((resolve) => setTimeout(resolve, minSpinMs - elapsed));
+        }
+
+        clearInterval(spinTimer);
+        dom.luckyCircle.classList.remove('spinning');
+
+        if (!data.ok) {
+          applyLuckyUI(previousLucky);
+          showFeedback(dom.luckyFeedback, 'error', '⚠️ ' + (data.message || 'สุ่มเลขนำโชคไม่สำเร็จครับ'));
+          return;
+        }
+
+        applyLuckyUI(data.luckyNumber);
+        dom.luckyCircle.classList.add('pop');
+        showFeedback(
+          dom.luckyFeedback,
+          'success',
+          `🎉 สุ่มได้เลข ${data.luckyNumber} และบันทึกลง Settings!F4 แล้ว!`
+        );
+      } catch (err) {
+        clearInterval(spinTimer);
+        dom.luckyCircle.classList.remove('spinning');
+        applyLuckyUI(previousLucky);
+        showFeedback(dom.luckyFeedback, 'error', '😵 เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองกดสุ่มอีกครั้งครับ');
+      } finally {
+        state.isDrawing = false;
+        dom.btnDrawLucky.disabled = false;
+        dom.btnDrawLucky.textContent = '🎲 สุ่มเลขนำโชค (1–10)';
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. ปุ่มดึงคะแนนล่าสุด Top 10 (Action: getLeaderboard -> LeaderBoard!A2:C11)
+    // -------------------------------------------------------------------------
+    async function handleRefreshLeaderboard() {
+      hideFeedback(dom.lbFeedback);
+      dom.btnRefreshLb.disabled = true;
+      dom.btnRefreshLb.textContent = '⏳ กำลังดึงคะแนน...';
+
+      try {
+        const response = await fetch(`${API_URL}?action=getLeaderboard&t=${Date.now()}`);
+        const data = await response.json();
+
+        if (!data.ok) {
+          showFeedback(dom.lbFeedback, 'error', '⚠️ ' + (data.message || 'ไม่สามารถดึงคะแนนได้ครับ'));
+          return;
+        }
+
+        renderLeaderboard(data.leaderboard, data.updatedAt);
+      } catch (err) {
+        showFeedback(dom.lbFeedback, 'error', '😵 เกิดข้อผิดพลาดในการดึงคะแนน กรุณาลองกดใหม่อีกครั้งครับ');
+      } finally {
+        dom.btnRefreshLb.disabled = false;
+        dom.btnRefreshLb.textContent = '🔄 ดึงคะแนนล่าสุด (Refresh Scores)';
+      }
+    }
+
+    // ผูกการทำงานปุ่มทั้งหมด
+    dom.btnOpen.addEventListener('click', () => handleToggleStatus('Open'));
+    dom.btnLocked.addEventListener('click', () => handleToggleStatus('Locked'));
+    dom.btnRefreshStatus.addEventListener('click', loadDashboardState);
+    dom.btnDrawLucky.addEventListener('click', handleDrawLucky);
+    dom.btnRefreshLb.addEventListener('click', handleRefreshLeaderboard);
+
+    // เปิดหน้า Dashboard มาครั้งแรกให้ดึงสถานะ + เลขนำโชค + คะแนน Top 10 ทันที
+    window.addEventListener('DOMContentLoaded', loadDashboardState);
+  </script>
+</body>
+</html>
